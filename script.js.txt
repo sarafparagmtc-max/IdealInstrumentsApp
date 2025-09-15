@@ -1,0 +1,57 @@
+// Handle form submission and table update
+const form = document.getElementById('reportForm');
+const tableBody = document.querySelector('#reportTable tbody');
+const searchInput = document.getElementById('searchInput');
+const quickToggle = document.getElementById('quickToggle');
+
+let entries = [];
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const data = new FormData(form);
+  const entry = {
+    customerName: data.get('customerName'),
+    instrumentName: data.get('instrumentName'),
+    task: data.get('task'),
+    status: data.get('status'),
+    invoiceNo: data.get('invoiceNo'),
+  };
+  entries.push(entry);
+  form.reset();
+  renderTable();
+});
+
+function renderTable(filterText = '') {
+  tableBody.innerHTML = '';
+  entries
+    .filter(entry =>
+      entry.customerName.toLowerCase().includes(filterText) ||
+      entry.instrumentName.toLowerCase().includes(filterText)
+    )
+    .forEach(entry => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${entry.customerName}</td>
+        <td>${entry.instrumentName}</td>
+        <td>${entry.task}</td>
+        <td class="status-${entry.status.toLowerCase()}">${entry.status}</td>
+        <td>${entry.invoiceNo}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+}
+
+searchInput.addEventListener('input', e => {
+  renderTable(e.target.value.toLowerCase());
+});
+
+// Quick Entry toggle (optional function, can expand later)
+quickToggle.addEventListener('change', e => {
+  form.style.display = e.target.checked ? 'none' : 'block';
+  // Further quick entry logic can be added here
+});
+
+// Service Worker registration for PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ideal Instruments - Daily Report</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ideal Instruments Services</h1>
+      <p>Precision | Reliability | Excellence</p>
+    </div>
+    <!-- Logo removed -->
+  </header>
+
+  <label><input type="checkbox" id="quickToggle" /> Quick Entry</label>
+  <input type="text" id="searchInput" placeholder="Search by Customer or Instrument" />
+
+  <form id="reportForm">
+    <input type="text" name="customerName" placeholder="Customer Name" required />
+    <input type="text" name="instrumentName" placeholder="Instrument Name" required />
+    <input type="text" name="task" placeholder="Task" />
+    <select name="status">
+      <option>Pending</option>
+      <option>Completed</option>
+    </select>
+    <input type="text" name="invoiceNo" placeholder="Invoice No" />
+    <button type="submit">Add Entry</button>
+  </form>
+
+  <table id="reportTable">
+    <thead>
+      <tr>
+        <th>Customer</th><th>Instrument</th><th>Task</th><th>Status</th><th>Invoice</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <footer>
+    © 2025 Ideal Instruments Services · Pune, MH · +91-XXXXXXXXXX · idealinstruments.in
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
